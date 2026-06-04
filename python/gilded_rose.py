@@ -52,17 +52,19 @@ class GildedRose(object):
         self.items = items
 
     def update_quality(self):
+        item_updater = ItemUpdater()
+        
         for item in self.items:
             if item.name in self.MATURING_ITEMS:
-                ItemUpdater.maturing_item(item)
+                item_updater.maturing_item(item)
             elif item.name in self.LEGENDARY_ITEMS:
-                ItemUpdater.legendary_item(item)
+                item_updater.legendary_item(item)
             elif item.name.startswith("Backstage passes"):
-                ItemUpdater.event_item(item)
+                item_updater.event_item(item)
             elif item.name.startswith("Conjured"):
-                ItemUpdater.conjured_item(item)
+                item_updater.conjured_item(item)
             else:
-                ItemUpdater.classic_item(item)
+                item_updater.classic_item(item)
 
 
 class Item:
