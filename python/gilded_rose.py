@@ -1,5 +1,49 @@
 # -*- coding: utf-8 -*-
 
+class ItemUpdater(object):
+    
+    MIN_QUALITY = 0
+    MAX_QUALITY = 50
+
+    def classic_item(self, item):
+        if item.sell_in > 0:
+            quality_degradation = -1
+        else:
+            quality_degradation = -2
+        item.quality = min(item.quality+quality_degradation, self.MIN_QUALITY)
+        item.sell_in -= 1
+    
+    def maturing_item(self, item):
+        if item.sell_in > 0:
+            quality_maturation = 1
+        else:
+            quality_maturation = 2
+        item.quality = min(item.quality+quality_maturation, self.MAX_QUALITY)
+        item.sell_in -= 1
+
+    def legendary_item(self, item):
+        pass
+    
+    def event_item(self, item):
+        if item.sell_in > 10:
+            quality_maturation = 1
+        elif item.sell_in > 5:
+            quality_maturation = 2
+        elif item.sell_in > 0:
+            quality_maturation = 3
+        else:
+            quality_maturation = -self.MAX_QUALITY
+        item.quality = max(min(item.quality+quality_maturation, self.MAX_QUALITY), self.MIN_QUALITY)
+        
+    def conjured_item(self, item):
+        if item.sell_in > 0:
+            quality_degradation = -2
+        else:
+            quality_degradation = -4
+        item.quality = min(item.quality+quality_degradation, self.MIN_QUALITY)
+        item.sell_in -= 1
+
+
 class GildedRose(object):
 
     def __init__(self, items):
