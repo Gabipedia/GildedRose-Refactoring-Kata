@@ -10,7 +10,7 @@ class ItemUpdater(object):
             quality_degradation = -1
         else:
             quality_degradation = -2
-        item.quality = min(item.quality+quality_degradation, self.MIN_QUALITY)
+        item.quality = max(item.quality+quality_degradation, self.MIN_QUALITY)
         item.sell_in -= 1
     
     def maturing_item(self, item):
@@ -34,13 +34,14 @@ class ItemUpdater(object):
         else:
             quality_maturation = -self.MAX_QUALITY
         item.quality = max(min(item.quality+quality_maturation, self.MAX_QUALITY), self.MIN_QUALITY)
+        item.sell_in -= 1
         
     def conjured_item(self, item):
         if item.sell_in > 0:
             quality_degradation = -2
         else:
             quality_degradation = -4
-        item.quality = min(item.quality+quality_degradation, self.MIN_QUALITY)
+        item.quality = max(item.quality+quality_degradation, self.MIN_QUALITY)
         item.sell_in -= 1
 
 
