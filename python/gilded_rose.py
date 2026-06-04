@@ -45,15 +45,17 @@ class ItemUpdater(object):
 
 
 class GildedRose(object):
+    MATURING_ITEMS = ["Aged Brie"]
+    LEGENDARY_ITEMS = ["Sulfuras, Hand of Ragnaros"]
 
     def __init__(self, items):
         self.items = items
 
     def update_quality(self):
         for item in self.items:
-            if item.name == "Aged Brie":
+            if item.name in self.MATURING_ITEMS:
                 ItemUpdater.maturing_item(item)
-            elif item.name == "Sulfuras, Hand of Ragnaros":
+            elif item.name in self.LEGENDARY_ITEMS:
                 ItemUpdater.legendary_item(item)
             elif item.name.startswith("Backstage passes"):
                 ItemUpdater.event_item(item)
