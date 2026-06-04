@@ -46,7 +46,7 @@ class GildedRoseTest(unittest.TestCase):
     def test_backstage_passes(self):
         items = [Item("Backstage passes to a TAFKAL80ETC concert", 11, 12),
                  Item("Backstage passes to a TAFKAL80ETC concert", 1, 45)]
-        gilded_rose = GildedRose([item])
+        gilded_rose = GildedRose(items)
         
         # One day after
         gilded_rose.update_quality()
